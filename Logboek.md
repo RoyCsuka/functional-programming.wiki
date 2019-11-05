@@ -13,9 +13,9 @@ Naast de schets heb ik ook nog een klein beetje gebrainstormd met woorden wat hi
 Ook heb ik mij vandaag nog bezig gehouden met het leren van [ES6 op deze website](https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/basic-javascript/).
 
 ## Dinsdag
-Vandaag heb ik mijn concept gepresenteerd met een goedkeuring en deze [tutorial gevolgd](https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/basic-javascript/constructing-strings-with-variables). Als reminder voor mezelf en als begrip op wat ik gedaan heb, heb ik een apart [wiki page](https://github.com/RoyCsuka/functional-programming/wiki/basicJS) aangemaakt.
+Vandaag heb ik mijn concept gepresenteerd met een goedkeuring en ben ik verder gegaan met [ES6 op deze website](https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/basic-javascript/constructing-strings-with-variables). Als reminder voor mezelf en als begrip op wat ik gedaan heb, heb ik een apart [wiki page](https://github.com/RoyCsuka/functional-programming/wiki/basicJS) aangemaakt met notities voor bruikbare code.
 
-Verder heb ik mij bezig gehouden met het opruimen van de data die ik uit SPARQL heb gehaald. Hoe ik de data eruit heb gehaald is hieronder te zien: 
+Verder heb ik mij bezig gehouden met het opruimen van de data die ik uit SPARQL heb gehaald. Hoe ik de data eruit heb gehaald is hieronder te zien:
 ```
 SELECT ?herkomst ?date ?extent WHERE {
     ?cho dc:title ?title .
@@ -39,11 +39,12 @@ SELECT ?herkomst ?date ?extent WHERE {
     ?placeName skos:prefLabel ?herkomst .
 }
 ```
-Met de code hierboven haal ik het de **"spatial" (land)** data op door omhoog te klimmen in de thesaurus en ik haal ik de **datum van wanneer** elk object is gecreëerd. Het jaartal heeft veel data patronen en de tekst eeuw is een van de vele datapatronen die voorkomt in meerdere vormen. Hiervoor ga ik de data eerst opschonen. De data heb ik geëxporteerd als JSON bestand en ben ik de volgende punten stap voor stap af gegaan (de waarde "X" staat voor een getal):
+Met de code hierboven haal ik de **"spatial" (land)** data op door omhoog te klimmen in de thesaurus en jaar elk object komt.
+
+Het jaartal heeft veel data patronen en de tekst eeuw is een van de vele datapatronen die voorkomt in meerdere vormen. Hiervoor ga ik de data eerst opschonen. De data heb ik geëxporteerd als JSON bestand en ben ik de volgende punten stap voor stap af gegaan (de waarde "X" staat voor een getal):
 
 **Met de resultaten ```begin Xe eeuw``` en ```eind Xe eeuw```**
 - [ ] Vervang ik "eeuw" voor een lege array met .replace
-- [ ] A
 
 **Met de resultaten ```X-01-01``` uit de datum**
 - [ ] Vervang ik "-01-01" voor een lege array met .replace
