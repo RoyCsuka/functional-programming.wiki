@@ -36,3 +36,10 @@ var myArray = [["John", 23], ["cat", 2]];
 var removedFromMyArray = myArray.shift();
 ```
 **Resultaat:** alleen de geneste array John, 23 is weggehaald
+
+## .unshift()
+```
+var myArray = [["John", 23], ["cat", 2]];
+myArray.unshift(["nieuwe array", 1]);
+```
+**Resultaat:** de geneste array nieuwe array, 1 is toegevoegd
