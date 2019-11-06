@@ -12,5 +12,5 @@ myStr += someAdjective;
 - Met .length[-1] krijg ik de laatste karakter terug van een string.
 
 ## array
-- Dit is een geneste array ```var myArray = [["eerste item", 1.1] ["andere item", 1.2]];```
+- Dit is een geneste array ```var myArray = [["eerste item", 1.1] ["andere item", 1.2]];``` (multi-dimensional arrray)
 
