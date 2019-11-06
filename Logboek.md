@@ -45,6 +45,8 @@ Het jaartal heeft veel data patronen en de tekst eeuw is een van de vele datapat
 
 **Met de resultaten ```begin Xe eeuw``` en ```eind Xe eeuw```**
 - [ ] Vervang ik "eeuw" voor een lege array met .replace
+- [ ] Vervang ik "begin" voor een lege array met .replace
+- [ ] Vervang ik "eind" voor een lege array met .replace
 
 **Met de resultaten ```X-01-01``` uit de datum**
 - [ ] Vervang ik "-01-01" voor een lege array met .replace
