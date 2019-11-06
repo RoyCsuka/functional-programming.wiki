@@ -7,6 +7,10 @@ var myStr = "Learning to code is ";
 myStr += someAdjective;
 ```
 ## .length
-Dit is een methode die het aantal karakters terug geeft. Met .length[-1] krijg ik de laatste karakter terug van een string.
+- Dit is een methode die het aantal karakters terug geeft van een string.
+- Ook kan dit het aantal objecten tellen in een array het ligt er net aan hoe je hem toepast.
+- Met .length[-1] krijg ik de laatste karakter terug van een string.
 
-## 
+## array
+- Dit is een geneste array ```var myArray = [["eerste item", 1.1] ["andere item", 1.2]];```
+
