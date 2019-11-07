@@ -41,10 +41,7 @@ SELECT ?herkomst ?date ?extent WHERE {
 ```
 Met de code hierboven haal ik de **"spatial" (land)** data op door omhoog te klimmen in de thesaurus en jaar elk object komt.
 
-Het jaartal heeft veel data patronen en de tekst eeuw is een van de vele datapatronen die voorkomt in meerdere vormen. Hiervoor ga ik de data eerst opschonen. De data heb ik geëxporteerd als JSON bestand en ben ik de volgende punten stap voor stap af gegaan (de waarde "X" staat voor een getal):
-
-**Met de resultaten ```X-01-01``` uit de datum**
-- [ ] Vervang ik "-01-01" voor een lege array met .replace
+Het jaartal heeft veel data patronen en de tekst eeuw is een van de vele datapatronen die voorkomt in meerdere vormen. Hiervoor ga ik de data eerst opschonen.
 
 ## Woensdag
 Vandaag heb ik mijn project opgezet met de roll-up.js tool, mijn SPARQL query data helemaal gefilterd en heb ik een begin gemaakt met het opschonen van data. Zo ben ik opzoek gegaan naar patronen in de data en ben ik gewoon begonnen met simpele stukjes code in een ```map()``` loop.
@@ -75,3 +72,5 @@ if (item.date.value.length === 19 && item.date.value.includes(" / ")) {
         
         }
 ```
+
+Uit eindelijk heb ik de streepjes weer terug gezet en ben ik gaan filteren op alle jaartallen met 1 streepje.
