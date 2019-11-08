@@ -50,3 +50,5 @@ SELECT ?date ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
 } GROUP BY ?date ?landLabel
 ORDER BY DESC(?choCount)
 ```
+Het resultaat:
+![Concept uitwerking](https://github.com/RoyCsuka/assets/blob/master/database-resultaat.png)
