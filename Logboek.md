@@ -197,7 +197,7 @@ _*Proces gaat verder op woensdag_
     - geen lat en long maar coordinaten
 - Geo projection
 
-Wat vandaag nog meer aanbod kwam was het opschonen van data. Ik heb opgepakt waar ik gister gebleven was. Als ik nu console.log() op theData.value binnen mijn .map() functie krijg ik resultaten met twee getallen of meer. Dit heb ik opgelost door de onderstaande code:
+Wat vandaag nog meer aanbod kwam was het opschonen van data. Ik heb opgepakt waar ik gister gebleven was. Als ik nu console.log() op theData.value binnen mijn .map() functie krijg ik resultaten met twee getallen of meer. Dit heb ik opgelost door de onderstaande code en met hulp van [stackoverflow](https://stackoverflow.com/questions/25095789/return-an-object-key-only-if-value-is-true) & Wiebe:
 ```
         // Props: Wiebe kwam met het idee om alle waardes met "eeuw" een waarde true mee te geven als de string dit bevat. Hierdoor kun je een functie schrijven die er twee nullen achter zet als de waarde true is nadat alle karakters van het alphabet zijn verwijderd.
         if(theData.value.includes("eeuw")) {
