@@ -119,7 +119,49 @@ documentatie op GitHub
 beta.vizhub.com
 
 ## Dinsdag
-Vandaag heb ik wat over de scope van functies geleerd. Als ik binnen een loop een functie wil aanroepen buiten die scope is dat onmogelijk omdat mijn map genest zit in een andere functie. Hiervoor ben ik de hele dag bezig geweest om een andere manier te vinden. Ook ben ik uiteindelijk maar verder gegaan.
+Vandaag heb ik wat over de scope van functies geleerd. Als ik binnen een loop een functie wil aanroepen buiten die scope is dat onmogelijk omdat mijn map genest zit in een andere functie. Nu ik weet wat een scope is binnen JavaScript heb ik een idee hoe ik mijn code functioneler kan maken.
+
+Eerst heb ik een functie schrijven die tekens weghaalt en daarna deze functie herhaalt binnen een .map() per item in de array. Hieronder staat het proces van de schoonmaak functie
+**Eerst heb ik alles lowerCase gemaakt en check ik binnen mijn functie of de waarde in de array een string is**
+```
+// Alles naar lowercase ivm verschillen in strings "ca" en  "Ca"
+theData.value = theData.value.toLowerCase();
+
+// voor de zekerheid checken of de waarde een string is (zekeren voor het onzekeren)
+if(theData.value && typeof theData.value === "string") {}
+```
+Hierna heb ik voor alle rare tekens weer de "if" statements gebruikt. Alleen dit werd omslagtig werk waardoor ik nu een forEach heb geschreven door Wiebe zijn code te bekijken. In de eerste regel geef ik aan welke tekens vervangen moeten worden voor een lege string en daarna geef ik met forEach aan dat "theData" (parameter van de cleanDataYear functie en de waarde van een object) vervangen moet worden door de aangemaakt array. 
+```
+        // array van de tekens die ik als eerst wil vervangen
+        var replaceSymbolsArr = [/\(/, /\)/, , /\?/, /\./, /\,/, /\s/, /\'/, /\:/, /\;/]
+        // regix tekens vervangen met niks met for loop
+        replaceSymbolsArr.forEach(value =>
+            theData.value = theData.value
+            .replace(
+                new RegExp(value, "g"), ""
+            )
+        )
+```
+Hierna console.log(theData.value) en kwam ik erachter dat eeuw af en toe ook als eeeuw geschreven wordt omdat ik de spaties er tussenuit heb gehaald. Hierdoor heb ik het volgende stukje schreven
+```
+theData.value = theData.value.replace("eeeuw", "eeuw")
+```
+daaronder heb ik gezorgd dat alle karakters eruit werden gehaald door het complete alphabet te vervangen voor een lege string. 
+```
+// Props: Wiebe die met het idee kwam dat je het hele alphabet kan vervangen waardoor er geen gekke karakters meer staan.
+        var replaceCharacterssArr = ["a","b","c","d","e","f","g","h","i","j","k","l","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"]
+        replaceCharacterssArr.forEach(el =>
+            theData.value = theData.value
+            .replace(
+                new RegExp(el, "g"), ""
+            )
+        )
+
+        if (theData.value.includes("/")) {
+            theData.value = theData.value.replace('/', "-");
+        }
+```
+_*Proces gaat verder op woensdag_
 
 ## Woensdag
 ### D3 uitleg van Danny. Hieronder wat aantekeningen:**
@@ -155,4 +197,80 @@ Vandaag heb ik wat over de scope van functies geleerd. Als ik binnen een loop ee
     - geen lat en long maar coordinaten
 - Geo projection
 
-### 
+Wat vandaag nog meer aanbod kwam was het opschonen van data. Ik heb opgepakt waar ik gister gebleven was. Als ik nu console.log() op theData.value binnen mijn .map() functie krijg ik resultaten met twee getallen of meer. Dit heb ik opgelost door de onderstaande code:
+```
+        // Props: Wiebe kwam met het idee om alle waardes met "eeuw" een waarde true mee te geven als de string dit bevat. Hierdoor kun je een functie schrijven die er twee nullen achter zet als de waarde true is nadat alle karakters van het alphabet zijn verwijderd.
+        if(theData.value.includes("eeuw")) {
+            theData.eeuw = true
+            theData.value = theData.value.replace("eeuw", "")
+        } else {
+            theData.eeuw = false
+        }
+```
+Ook heb ik het zelfde gedaan voor "v.chr.", "n.chr.", "bc" en "ad". Deze waardes heb ik niet meer in een functie verwerkt wegens tijdsgebrek. Wel heb ik eeuw vervangen voor twee nullen. Alle waardes die eruit kwamen van de eeuw die ik moest vervangen voor twee getallen staan hieronder. Na alle gekke tekens eruit gehaald te hebben heb ik gekeken hoeveel karakters er per split waarde waren. Links laat de originele data zien en rechts de data die ik in de functie ga bewerken. Dit zijn de patronen die in eeuw voorkomen.
+1ehelft20			120			
+2ehelft19			219
+ca14e-15			14-15		
+9e-10ca				9-10	
+eind19e-begin20			19-20
+13-1905				13-1905
+14origineel;1977afgietsel	141977
+9origneel;1906			91906
+1920				1920
+Deze code is hieronder te lezen:
+```
+// Functie die de eeuwen split op een streepje
+function splitStringEeuw(data) {
+    var splitEeuw = data.toString().split("-")
+    // Als de eerste waarde twee karakters heeft
+    if(splitEeuw[0].length === 2) {
+        return splitEeuw[0] + "00" // geeft de eerste waarde terug met twee nullen
+    } else if(splitEeuw[0].length === 3) {
+        // geeft voegt het tweede karakter met het derde karakter samen met twee nullen
+        return splitEeuw[0][1] + splitEeuw[0][2] + "00"
+    } else if(splitEeuw.length === 1) {
+        // alle waardes die geen "-" bevatten die zijn goed
+        return splitEeuw
+    } else if(splitEeuw.length[0] >= 5) {
+        // alle waardes die gelijk of langer zijn dan 5 karakters worden gesliced op de laatste vier waardes
+        return splitEeuw.split(-4)
+    } else {
+        // Geeft de eerste waarde terug van 19-20 of 9-10 want mijn visualisatie laat alles zien tussen een bepaalde eeuw
+    } elseif(splitEeuw[1].length <= 2) {
+        return splitEeuw[1] + "00"
+    } else {
+         // Geef de eerste waarde gewoon terug
+         return splitEeuw[0]
+    }
+}
+```
+
+Ook vind ik nog getallen met een "/" en die zet ik om naar een "-".
+```
+if (theData.value.includes("/")) {
+    theData.value = theData.value.replace('/', "-");
+}
+```
+
+Voor de rest ben ik gaan uitzoeken hoe ik het gemiddelde van twee getallen moest gaan uit rekenen. Hiervoor heb ik Wiebe zijn code gebruikt. Erg slim en herbruikbaar!
+```
+// Props: Wiebe
+function splitStringCalcAverage(data) {
+    var splitString = data.split("-")
+
+    if (splitString.length === 2) {
+        // bereken het gemiddelde met een andere functie van de waarde 1997-1998
+        return averageTwoYearsValue(splitString[0], splitString[1])
+    } else {
+        // return van 01-01-1998 alleen de waarde 1998
+        return splitString[2]
+    }
+}
+
+// Props: Wiebe
+function averageTwoYearsValue(firstValue, secondValue) {
+    return Math.round((firstValue*1 + secondValue*1) / 2);
+}
+```
+## Donderdag
+Vandaag heb ik vooral aan mijn Wiki gezeten en nog een korte presentatie gehad voor de klant. Verder ben ik nog gaan stoeien met D3. Zo heb ik de twee voorbeelden gebruikt die Laurens voorstelde en heb ik tutorials gekeken van youtube om D3 beter te begrijpen. Zo heb ik mijn kaart neer kunnen zetten en wat in D3 kunnen maken.
