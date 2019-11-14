@@ -130,7 +130,7 @@ theData.value = theData.value.toLowerCase();
 // voor de zekerheid checken of de waarde een string is (zekeren voor het onzekeren)
 if(theData.value && typeof theData.value === "string") {}
 ```
-Hierna heb ik voor alle rare tekens weer de "if" statements gebruikt. Alleen dit werd omslagtig werk waardoor ik nu een forEach heb geschreven door Wiebe zijn code te bekijken. In de eerste regel geef ik aan welke tekens vervangen moeten worden voor een lege string en daarna geef ik met forEach aan dat "theData" (parameter van de cleanDataYear functie en de waarde van een object) vervangen moet worden door de aangemaakt array. 
+Hierna heb ik voor alle rare tekens weer de "if" statements gebruikt. Alleen dit werd omslagtig werk waardoor ik nu een forEach heb geschreven door Wiebe zijn code te bekijken. In de eerste regel geef ik aan welke tekens vervangen moeten worden voor een lege string en daarna geef ik met forEach aan dat "theData" (parameter van de cleanDataYear functie en de waarde van een object) vervangen moet worden door de aangemaakt array.  Via [deze site](https://www.regextester.com/) wist ik welke regix ik nodig had om iets te vervangen
 ```
         // array van de tekens die ik als eerst wil vervangen
         var replaceSymbolsArr = [/\(/, /\)/, , /\?/, /\./, /\,/, /\s/, /\'/, /\:/, /\;/]
@@ -146,7 +146,7 @@ Hierna console.log(theData.value) en kwam ik erachter dat eeuw af en toe ook als
 ```
 theData.value = theData.value.replace("eeeuw", "eeuw")
 ```
-daaronder heb ik gezorgd dat alle karakters eruit werden gehaald door het complete alphabet te vervangen voor een lege string. 
+daaronder heb ik gezorgd dat alle karakters eruit werden gehaald door het complete alphabet te vervangen voor een lege string.
 ```
 // Props: Wiebe die met het idee kwam dat je het hele alphabet kan vervangen waardoor er geen gekke karakters meer staan.
         var replaceCharacterssArr = ["a","b","c","d","e","f","g","h","i","j","k","l","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"]
