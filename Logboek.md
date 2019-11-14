@@ -273,4 +273,4 @@ function averageTwoYearsValue(firstValue, secondValue) {
 }
 ```
 ## Donderdag
-Vandaag heb ik vooral aan mijn Wiki gezeten en nog een korte presentatie gehad voor de klant. Verder ben ik nog gaan stoeien met D3. Zo heb ik de twee voorbeelden gebruikt die Laurens voorstelde en heb ik tutorials gekeken van youtube om D3 beter te begrijpen. Zo heb ik mijn kaart neer kunnen zetten en wat in D3 kunnen maken.
+Vandaag heb ik vooral aan mijn Wiki gezeten en nog een korte presentatie gehad voor de klant. Verder ben ik nog gaan stoeien met D3. Zo heb ik de twee voorbeelden gebruikt die Laurens voorstelde en heb ik tutorials gekeken van youtube om D3 beter te begrijpen. Zo heb ik mijn kaart neer kunnen zetten en wat in D3 kunnen maken. Ook heb ik deze [tutorial](http://learnjsdata.com/group_data.html) bekeken hoe het transformeren van data werkt.
