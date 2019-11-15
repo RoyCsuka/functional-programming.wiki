@@ -52,3 +52,35 @@ ORDER BY DESC(?choCount)
 ```
 Het resultaat:
 ![Database resultaten](https://github.com/RoyCsuka/assets/blob/master/database-resultaat.png)
+
+## 4. Aantal objecten per land op basis van een tijdsperiode met sortering van groot naar klein.
+Uiteindelijk heb ik nog een iteratie slag gemaakt samen met Ivo die zorgde voor de verbintenis van land en jaartallen. Dit is ook de query die ik gebruikt heb.
+```
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+# let op: geeft aantal van unieke combinaties van ?date en ?landLabel
+SELECT ?landLabel ?lat ?long ?date (COUNT(?cho) AS ?choCount) WHERE {
+   ?cho dct:created ?date;
+        dct:spatial ?plaats .
+ # We willen geen datums die de string [NI] bevatten
+   FILTER (!REGEX(?date, "[NI]")) . #zorgt ervoor dat de string "NI" niet wordt meegenomen
+ # geef het label van het land waar de plaats ligt en de lat/long van het land
+   ?plaats skos:exactMatch/gn:parentCountry ?land .
+   ?land wgs84:lat ?lat .
+   ?land wgs84:long ?long .
+   ?land gn:name ?landLabel .
+} GROUP BY ?date ?landLabel ?lat ?long
+ORDER BY DESC(?choCount)
+```
+Het eind resultaat:
+![Database resultaten](https://github.com/RoyCsuka/assets/blob/master/database-eindresultaat.png)
