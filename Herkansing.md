@@ -291,7 +291,7 @@ let text = svg.selectAll('text').data([data][0])
 
 > De enter, update en exit doet nu nog niks omdat de data niet nog een keer door deze functie nu nog maar 1x wordt uitgevoerd. Dit is wel alvast een voorbereiding op het vervolg van dit project.
 
-<details><summary>Enter, update en exit code ([zie mijn Wiki pagina](https://github.com/RoyCsuka/functional-programming/wiki/Enter,-update-en-exit))</summary>
+<details><summary>Enter, update en exit code</summary>
 
 ```javascript
 // update
@@ -328,4 +328,6 @@ text
     .exit()
     .remove()
 ```
+
+[zie mijn Wiki pagina voor meer uitleg hierover](https://github.com/RoyCsuka/functional-programming/wiki/Enter,-update-en-exit)
 </details>
