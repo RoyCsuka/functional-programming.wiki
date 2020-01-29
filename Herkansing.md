@@ -16,7 +16,7 @@ Zo heb ik iets beter nagedacht over de benaming van al mijn functies en heb ik b
 Zie de [livelink](https://roycsuka.github.io/functional-programming/public/) voor de ingeladen SVG map met D3. Voor de beoordeling kreeg ik het niet voor elkaar om het in D3 te verwerken.
 
 ## Wat stond er hiervoor?
-Een console.log met de voorbereide data die doorgegeven moest worden aan de D3 functie om de kaart te tekenen. De data was namelijk wel al voorbereid 
+Een console.log met de voorbereide data die doorgegeven moest worden aan de D3 functie om de kaart te tekenen. Eigenlijk was alleen cleanData.js alleen nog maar af.
 
 # Documentatie van mijn code
 De documentatie was gedaan via mijn logboek maar dit had op een aparte pagina moeten gebeuren in mijn Wiki aangezien er anders te veel ruis is.
