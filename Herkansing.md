@@ -19,7 +19,7 @@ Zie de [livelink](https://roycsuka.github.io/functional-programming/public/) voo
 Een console.log met de voorbereide data die doorgegeven moest worden aan de D3 functie om de kaart te tekenen. Eigenlijk was alleen cleanData.js alleen nog maar af.
 
 # Documentatie van mijn code
-De documentatie was gedaan via mijn logboek maar dit had op een aparte pagina moeten gebeuren in mijn Wiki aangezien er anders te veel ruis is.
+De documentatie was geschreven in mijn logboek maar dit had op een aparte pagina moeten gebeuren in mijn Wiki aangezien er anders te veel ruis is.
 
 ## Impoteer alle modules en externe JS files in App.js
 Hieronder zijn de algemene imports te zien die ik nodig heb voor dit project. Elke regel importeert iets anders namelijk, regel:
@@ -40,7 +40,7 @@ import { drawMap } from './drawMap.js';
 </details>
 
 ## Algemene variabele
-### Laad de endpoint in en mijn query
+### Laad de endpoint en mijn query in
 
 <details><summary>Zie de code hiervoor</summary>
 
@@ -194,13 +194,13 @@ Dit JavaScript bestand heb opnieuw omschreven op een andere pagina in [mijn Wiki
 ### selectionChanged() functie
 Als de selectie is veranderd wordt deze functie uitgevoerd. De selectie gaat over de huidige geselecteerde eeuw.
 
-Hieronder filter ik naar de standaard waarde (die algemeen is verklaard in het begin "centruyVar") van de huidige eeuw waar wij in leven.
+> Hieronder filter ik naar de standaard waarde (die algemeen is verklaard in het begin "centruyVar") van de huidige eeuw waar wij in leven.
 
 ```javascript
 let arrOfSelectedData = data.find(element => element.key == centuryVar);
 ```
 
-Hieronder verander ik de tekst met de huidige eeuw + 100 om de volgende tekst te kunnen tonen:
+> Hieronder verander ik de tekst met de huidige eeuw + 100 om de volgende tekst te kunnen tonen:
 
 ![huidige eeuw in tekst](https://i.gyazo.com/0c5cdbdc4bf08d072e6fd1003ff04b81.png)
 
@@ -226,7 +226,7 @@ document.querySelector("p b:last-of-type").innerHTML =  centuryVar + " & " + (ce
 </details>
 
 ### Minimale en maximale waardes
-Credits: https://stackoverflow.com/questions/11488194/how-to-use-d3-min-and-d3-max-within-a-d3-json-command/24744689
+> Credits: https://stackoverflow.com/questions/11488194/how-to-use-d3-min-and-d3-max-within-a-d3-json-command/24744689
 
 <details><summary>Credits code</summary>
 
