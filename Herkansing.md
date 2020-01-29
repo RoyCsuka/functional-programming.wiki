@@ -1,6 +1,6 @@
 # De feedback
 - Maak je code leesbaar
-- Zorg dat er een visualisatie staat uit D3
+- Zorg dat er een visualisatie staat met D3
 
 # Leesbaarheid van mijn code
 Het probleem van mijn code was vooral de namen van parameters, de volgorde van alle functies en het overzicht van wat alles doet.
