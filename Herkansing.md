@@ -192,3 +192,140 @@ Dit JavaScript bestand heb opnieuw omschreven op een andere pagina in [mijn Wiki
 
 ## App.js
 ### selectionChanged() functie
+Als de selectie is veranderd wordt deze functie uitgevoerd. De selectie gaat over de huidige geselecteerde eeuw.
+
+Hieronder filter ik naar de standaard waarde (die algemeen is verklaard in het begin "centruyVar") van de huidige eeuw waar wij in leven.
+
+```javascript
+let arrOfSelectedData = data.find(element => element.key == centuryVar);
+```
+
+Hieronder verander ik de tekst met de huidige eeuw + 100 om de volgende tekst te kunnen tonen:
+
+![huidige eeuw in tekst](https://i.gyazo.com/0c5cdbdc4bf08d072e6fd1003ff04b81.png)
+
+<details><summary>Tel het totaal objecten van de huidige eeuw</summary>
+
+```javascript
+// Map door alle waardes heen en geef de waardes terug d.m.v. map()
+let amountOfCountryValues = arrOfSelectedData.values.map(e => e.value).map(v => v.amountOfCountryItems);
+// Tel alle waardes bij elkaar op
+let amountOfAllItems = d3.sum(amountOfCountryValues)
+// Vervang de eerste <b> binnen de <p> met alle opgetelde waardes
+document.querySelector('p b:first-of-type').innerHTML =  amountOfAllItems;
+```
+
+</details>
+
+<details><summary>Vervang het laatste cijfer met de huidige eeuw + (huidige eeuw + 100)</summary>
+
+```javascript
+document.querySelector("p b:last-of-type").innerHTML =  centuryVar + " & " + (centuryVar + 100);
+```
+
+</details>
+
+### Minimale en maximale waardes
+Credits: https://stackoverflow.com/questions/11488194/how-to-use-d3-min-and-d3-max-within-a-d3-json-command/24744689
+
+<details><summary>Credits code</summary>
+
+```javascript
+var max = d3.entries(data)
+    // sort by value descending
+    .sort(function(a, b) { return d3.descending(a.value, b.value); })
+    // take the first option
+    [0];
+```
+
+</details>
+
+> Om de minimale waarde te berekenen heb ik de sortering omgedraaid (van descending naar ascending)
+
+<details><summary>Naar mijn eigen gemaakte code</summary>
+
+```javascript
+// Check min en max van huidige selectie
+// create an array of key, value objects
+let max = d3.entries(amountOfCountryValues)
+    .sort(function(a, b) {
+        return d3.descending(a.value, b.value);
+    })[0].value;
+let min = d3.entries(amountOfCountryValues)
+    .sort(function(a, b) {
+        return d3.ascending(a.value, b.value);
+    })[0].value;
+```
+
+</details>
+
+## plotLocations()
+Om de locaties te plotten op de getekende kaart heb ik de volgende parameters meegegeven:
+1. svg
+2. flattened
+3. mapSettings.projection
+4. min
+5. max
+
+### Gebruik van de schaal
+Uit de parameter heb ik min & max gebruikt om de schaal te bepalen van de grootte van de cirkels. De schaal zal altijd de minimale waarde en de maximale waarde hebben als .domain en de .range stel ik in met pixels.
+
+<details><summary>Bekijk de code voor de schaal</summary>
+
+```javascript
+const scale = d3.scaleLinear().domain([ min, max ]).range([ 15, 90 ]);
+```
+
+</details>
+
+### De cirkels en teksten
+
+<details><summary>Algemene variabele van de cirkels en teksten</summary>
+
+```javascript
+let circles = svg.selectAll('circle').data([data][0])
+let text = svg.selectAll('text').data([data][0])
+```
+
+</details>
+
+> De enter update en exit doet nu nog niks omdat de data niet nog een keer door deze functie nu nog maar 1x wordt uitgevoerd. Dit is wel alvast een voorbereiding op het vervolg van dit project.
+
+<details><summary>Enter, update en exit code ([zie mijn Wiki pagina](https://github.com/RoyCsuka/functional-programming/wiki/Enter,-update-en-exit))</summary>
+
+```javascript
+// update
+circles
+    .attr('cx', d => projection([d.contLong, d.contLat])[0])
+    .attr('cy', d => projection([d.contLong, d.contLat])[1])
+    .attr('r', function(d) { return scale(d.amountOfCountryItems) })
+
+text
+    .attr('x', d => projection([d.contLong, d.contLat])[0])
+    .attr('y', d => projection([d.contLong, d.contLat])[1])
+        .text(d => d.amountOfCountryItems)
+
+// enter
+circles
+    .enter()
+    .append('circle')
+        .attr('cx', d => projection([d.contLong, d.contLat])[0])
+        .attr('cy', d => projection([d.contLong, d.contLat])[1])
+        .attr('r', function(d) { return scale(d.amountOfCountryItems) })
+        .attr('opacity', 0.8)
+text
+    .enter()
+    .append('text')
+        .attr('x', d => projection([d.contLong, d.contLat])[0])
+        .attr('y', d => projection([d.contLong, d.contLat])[1])
+            .text(d => d.amountOfCountryItems)
+
+// exit
+circles
+    .exit()
+    .remove()
+text
+    .exit()
+    .remove()
+```
+</details>
