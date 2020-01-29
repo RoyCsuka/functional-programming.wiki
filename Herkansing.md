@@ -140,7 +140,7 @@ Als eerst wordt de kaart getekend met twee plugins, 1 van D3 en 1tje van een git
 ![json continenten](https://i.gyazo.com/0ce103b5f90eb398543825d073f9c36c.png)
 </details>
 
-<details><summary>De export functie code met **twee** functies</summary>
+<details><summary>De export functie code met 2 functies</summary>
 
 ```javascript
 export function drawMap(container, projection){
