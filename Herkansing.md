@@ -329,5 +329,5 @@ text
     .remove()
 ```
 
-[zie mijn Wiki pagina voor meer uitleg hierover](https://github.com/RoyCsuka/functional-programming/wiki/Enter,-update-en-exit)
+[Meer informatie over enter, update & exit](https://github.com/RoyCsuka/functional-programming/wiki/Enter,-update-en-exit)
 </details>
