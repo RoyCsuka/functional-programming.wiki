@@ -1,1 +1,1 @@
-Welcome to the functional-programming wiki!
+Dit is mijn Wiki voor Information Design, Functional Programming, week 2.
